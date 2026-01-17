@@ -8,15 +8,19 @@ import {
   LogOut, 
   ChevronDown 
 } from 'lucide-react';
+import { useDispatch, useSelector } from 'react-redux';
+import { logout } from '../features/auth/authSlice';
 
 export default function TopNavbar({ toggleSidebar, isSidebarOpen }) {
+  const dispatch = useDispatch();
+  const { loading, error } = useSelector((state) => state.auth);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [notifications] = useState(3); // Example notification count
 
   const profileMenuItems = [
     { icon: User, label: 'Profile', action: () => console.log('Profile clicked') },
     { icon: Settings, label: 'Settings', action: () => console.log('Settings clicked') },
-    { icon: LogOut, label: 'Logout', action: () => console.log('Logout clicked') }
+    { icon: LogOut, label: 'Logout', action: () => dispatch(logout()) }
   ];
 
   return (
@@ -66,7 +70,7 @@ export default function TopNavbar({ toggleSidebar, isSidebarOpen }) {
               <User className="w-4 h-4 text-black" />
             </div>
             <div className="hidden md:block text-left">
-              <p className="text-sm font-medium text-white">John Doe</p>
+              <p className="text-sm font-medium text-white">Admin</p>
               <p className="text-xs text-gray-400">Administrator</p>
             </div>
             <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isProfileOpen ? 'rotate-180' : ''}`} />

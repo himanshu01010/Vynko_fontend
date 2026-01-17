@@ -3,7 +3,6 @@ import axios from '../../utils/axios';
 import { adminLoginRequest, adminLoginSuccess, adminLoginFailure } from './authSlice';
 
 function loginAPI(payload){
-    console.log(payload)
     return axios.post('/admin-login',payload,{withCredentials:true});
 }
 
